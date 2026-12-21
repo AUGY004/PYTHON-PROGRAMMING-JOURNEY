@@ -1,0 +1,10 @@
+# Problem 04: DIVISION 
+# Platform: HackerRank
+# Topic: Basic Python - Division problem // ,/
+# Difficulty: Easy
+if __name__ == '__main__':
+    a = int(input())
+    b = int(input())
+
+    print(a // b)
+    print(a / b)
