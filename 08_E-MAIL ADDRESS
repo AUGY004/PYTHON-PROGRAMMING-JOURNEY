@@ -1,0 +1,42 @@
+# Problem 08: Validating and Parsing Email Addresses
+# Platform: HackerRank
+# Topic: Basic Python-Regex and Parsing
+# Difficulty: Tough
+'''A valid email address meets the following criteria:
+
+It's composed of a username, domain name, and extension assembled in this format: username@domain.extension
+The username starts with an English alphabetical character, and any subsequent characters consist of one or more of the following: alphanumeric characters, -,., and _.
+The domain and extension contain only English alphabetical characters.
+The extension is , , or  characters in length.
+Given  pairs of names and email addresses as input, print each name and email address pair having a valid email address on a new line.
+
+Input Format
+
+The first line contains a single integer, , denoting the number of email address.
+Each line  of the  subsequent lines contains a name and an email address as two space-separated values following this format:
+
+Constraints
+0 <= n <= 100
+Output Format
+
+Print the space-separated name and email address pairs containing valid email addresses only. Each pair must be printed on a new line in the following format:
+'''
+import re
+
+n = int(input())
+for _ in range(n):
+    try:
+        Name, E_MAIL = input().split()
+        if not (E_MAIL.startswith("<") and E_MAIL.endswith(">")):
+            continue
+        username, remaining = E_MAIL[1:-1].split("@")
+        domain, extension = remaining.rsplit(".", 1)
+        if (
+            re.fullmatch(r"[a-zA-Z]", username[0])
+            and re.fullmatch(r"[a-zA-Z0-9._-]*", username[1:])
+            and re.fullmatch(r"[a-zA-Z]+", domain)
+            and re.fullmatch(r"[a-zA-Z]{1,3}", extension)
+        ):
+            print(Name, E_MAIL)
+    except (ValueError, IndexError):
+        continue
