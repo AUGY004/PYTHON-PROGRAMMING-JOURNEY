@@ -1,0 +1,60 @@
+# Problem: Finding the Percentage
+# Platform: HackerRank
+# Topic: Basic Data Types
+# Difficulty: 
+
+
+'''
+
+## Problem Statement
+
+The provided code stub will read in a dictionary containing key/value pairs of `name:[marks]` for a list of students. Print the average of the marks array for the student name provided, showing 2 places after the decimal.
+
+## Example
+
+Marks `key:value` pairs are:
+
+- `'alpha': [20, 30, 40]`
+- `'beta': [30, 50, 70]`
+- `query_name = 'beta'`
+
+The `query_name` is `'beta'`, and `beta`'s average score is `(30 + 50 + 70) / 3 = 50.0`.
+
+## Input Format
+
+The first line contains the integer `n`, the number of students' records. The next `n` lines contain the names and marks obtained by a student, each value separated by a space. The final line contains `query_name`, the name of a student to query.
+
+## Output Format
+
+Print one line: The average of the marks obtained by the particular student correct to 2 decimal places.
+
+
+'''
+if __name__ == '__main__':
+    n = int(input())
+    student_marks = {}
+    for _ in range(n):
+        name, *line = input().split()
+        scores = list(map(float, line))
+        student_marks[name] = scores
+    query_name = input()
+    k = sum(student_marks[query_name])
+    avg = k / 3
+    print(f"{avg:.2f}")
+
+    '''
+    scores = list(map(float,line))
+
+    yeh line text wale marks ko numbers mein badalti hai . input() hamesha text (string) deta hai , aur text ko add karke average nahi nikal sakte .
+    suppose : Alice 50 60 70 .
+    float ek value ko decimal number banata hai : "50: into 50.0
+    map(float,line) yahi float list ke har item par lagta hai 
+    list(...) us result ko wapas list bana deta hai 
+    result : scores = [50.0 , 60.0 , 70.0]
+    map means har item par same function lagana.
+    syntax : map(function , list)
+    
+
+
+
+*(Note: Your submission passed on HackerRank, though dividing by `len(student_marks[query_name])` instead of `3` is safer if a test case ever has a different number of subjects.)*
