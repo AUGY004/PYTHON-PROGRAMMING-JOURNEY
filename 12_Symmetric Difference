@@ -1,0 +1,77 @@
+# Problem 12 : Symmetric Difference
+# Platform: HackerRank
+# Topic: Basic Python - Sets
+# Difficulty: Easy
+'''
+## Task
+Given sets of integers, $M$ and $N$, print their symmetric difference in ascending order. The term symmetric difference indicates those values that exist in either $M$ or $N$ but do not exist in both.
+
+## Input Format
+- The first line of input contains an integer, $M$.
+- The second line contains $M$ space-separated integers.
+- The third line of input contains an integer, $N$.
+- The fourth line contains $N$ space-separated integers.
+
+## Output Format
+Output the symmetric difference integers in ascending order, one per line.
+
+## Sample Input
+```text
+4
+2 4 5 9
+4
+2 4 11 12
+
+##Sample Output
+5
+9
+11
+12
+'''
+
+# Enter your code here. Read input from STDIN. Print output to STDOUT
+M= int(input())
+#a = set()
+#len(a) = M
+a = set(map(int, input().split()))
+'''for _ in range(M):
+     x=int(input())
+     a.add(x)
+'''
+N = int(input())
+#b = set()
+#len(b) = N
+b = set(map(int, input().split()))
+'''for _ in range(N):
+     y = int(input())
+     b.add(y)
+
+'''
+c= a.intersection(b)
+
+p = list(a)
+q = list(b)
+
+
+d = set()
+e = set()
+i = 0
+j = 0
+for i in range(len(p)):
+          if (p[i] in c):
+               d.add(p[i])
+          else:
+               e.add(p[i])
+               
+
+k = 0
+for k in range(len(q)):
+          if (q[k] in c):
+               d.add(q[k])
+          else:
+               e.add(q[k])
+
+for x in sorted(e):
+    print(x)
+
+
