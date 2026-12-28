@@ -1,0 +1,93 @@
+# Problem 26:String Validators
+# Platform: HackerRank
+# Topic: Strings
+# Difficulty: 
+'''
+Task
+
+You are given a string .
+Your task is to find out if the string  contains: alphanumeric characters, alphabetical characters, digits, lowercase and uppercase characters.
+
+Input Format
+
+A single line containing a string .
+
+Constraints
+0 < len(S) < 1000
+
+Output Format
+
+In the first line, print True if  has any alphanumeric characters. Otherwise, print False.
+In the second line, print True if  has any alphabetical characters. Otherwise, print False.
+In the third line, print True if  has any digits. Otherwise, print False.
+In the fourth line, print True if  has any lowercase characters. Otherwise, print False.
+In the fifth line, print True if  has any uppercase characters. Otherwise, print False.
+'''
+### SOLUTION 1
+S = input()
+L = []
+for i in range (0,len(S)):
+    if(S[i].isalnum()):
+        L.append(S[i])
+       
+if  (1 <= len(L)):
+    print("True")
+else:
+    print("False")
+ 
+M= []         
+for i in range(0,len(S)):
+    if(S[i].isalpha()):
+        M.append(S[i])
+        
+if (1 <= len(M)):
+    print("True")
+else:
+    print("False")
+    
+N = []
+for i in range(0,len(S)):
+    if(S[i].isdigit()):
+        N.append(S[i])
+        
+if(1 <= len(N)):
+    print("True")
+else:
+    print("False")
+    
+O = []
+for i in range(0,len(S)):
+    if(S[i].islower()):
+        O.append(S[i])
+    
+if(1 <= len(O)):
+    print("True")
+else:
+    print("False")
+    
+P=[]
+for i in range(0,len(S)):
+    if(S[i].isupper()):
+        P.append(S[i])
+        
+    
+if(1 <= len(P)):
+    print("True")
+else:
+    print("False")
+
+###SOLUTION 2
+S = input()
+L= [S[i] for i in range(0,len(S)) if S[i].isalnum()]
+M= [S[i] for i in range(0,len(S)) if S[i].isalpha()]
+N= [S[i] for i in range(0,len(S)) if S[i].isdigit()]
+O= [S[i] for i in range(0,len(S)) if S[i].islower()]
+P= [S[i] for i in range(0,len(S)) if S[i].isupper()]
+
+X = [L,M,N,O,P]
+for i in range(0,len(X)):
+    if(1 <= len(X[i])):
+        print("True")
+    else:
+        print("False")
+        
