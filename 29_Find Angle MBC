@@ -1,0 +1,40 @@
+# Problem 29:Find Angle MBC
+# Platform: HackerRank
+# Topic: Basic Maths
+# Difficulty: Easy
+'''
+ABC is a right triangle,90  at B  .
+Therefore,Angle ABC = 90 degree.
+
+Point M is the midpoint of hypotenuse AC .
+
+You are given the lengths AB and AC.
+Your task is to find Angle MBC in degrees.
+Input Format
+
+The first line contains the length of side , AB.
+The second line contains the length of side , AC.
+Output Format
+
+Output Angle MBC in degrees.
+
+Note: Round the angle to the nearest integer.
+'''
+import cmath
+import math
+L = float(input())
+B = float(input())
+'''
+M = ((L*L + B*B)**0.50)/2
+
+N =round((B*B - M*M)**0.5)
+
+C = complex(M,N)
+Q = (cmath.phase(C))
+
+angle = Q*180/math.pi
+'''
+C= complex(B,L)
+Q = (cmath.phase(C))
+angle = round(Q*180/math.pi)
+print(str(angle)+chr(176))
