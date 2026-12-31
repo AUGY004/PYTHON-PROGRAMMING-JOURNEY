@@ -1,0 +1,45 @@
+# Problem 32 : Compress the String !
+# Platform: HackerRank
+# Topic: Itertools
+# Difficulty: Easy
+'''
+Input Format::
+
+A single line of input consisting of the string S .
+
+Output Format::
+
+A single line of output consisting of the modified string.
+
+Constraints::
+All the characters of S denote integers between 0 and 9.
+1 <= |S| <= 10**4
+
+## WRONG CODE ::
+S = input()
+L = []
+X = 1
+for i in range(1,len(S)): 
+    T =[]
+    if(S[i-1] == S[i]):
+        X += 1
+    elif(S[i-1] != S[i]):
+        T.append(X)
+        T.append(int(S[i-1]))
+        L.append(T)
+    X = 1
+    if( i == (len(S)-1)):
+        if(S[i-1] == S[i]):
+            X += 1
+            T.append(X)
+            T.append(int(S[i-1]))
+            L.append(T)
+            X = 1
+        else:
+            T.append(1)
+            T.append(int(S[i-1]))
+            L.append(T)
+## CORRECT CODE ::
+
+
+ 
