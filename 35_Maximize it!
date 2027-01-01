@@ -1,0 +1,26 @@
+# Problem 35:Maximize it!
+# Platform: HackerRank
+# Topic: itertools
+# Difficulty: Hard
+
+import itertools
+A = list(map(int , input().split()))
+K = int(A[0])
+M = int(A[1])
+P = []
+Collection = []
+total = 0
+for i in range(K):
+    I = list(map(int , input().split()))
+    P.append(I[1:])
+    
+Q = list(itertools.product(*P))
+for j in range(len(Q)):
+    for k in range(len(Q[j])):
+        total += (Q[j][k])*(Q[j][k])
+    S = total % M
+    Collection.append(S)
+    total =0
+
+print(max(Collection))
+    
